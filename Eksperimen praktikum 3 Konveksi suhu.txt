@@ -1,0 +1,17 @@
+Eksperimen 1: Menghapus pemeriksaan ItemEvent.SELECTED
+
+Pemeriksaan if (evt.getStateChange() == ItemEvent.SELECTED) dihapus, lalu ditambahkan System.out.println(“item berubah”); di dalam event handler satuanComboItemStateChanged. Setelah aplikasi dijalankan dan pilihan combo box diganti, pesan “item berubah” tercetak 2 kali setiap pilihan diganti.
+
+Penjelasan: event itemStateChanged pada Combo Box dipanggil dua kali setiap pilihan diganti, yaitu sekali untuk pilihan lama (DESELECTED) dan sekali untuk pilihan baru (SELECTED). Karena itu pemeriksaan ItemEvent.SELECTED diperlukan agar aksi hanya dijalankan satu kali.
+
+Eksperimen 2: Mengganti keyReleased dengan keyPressed
+
+Event keyReleased pada celsiusField dikosongkan, lalu dibuat event keyPressed yang memanggil konversi(). Hasil yang tampil terlambat satu karakter. Contohnya, saat pengguna mengetik 36, yang dikonversi baru angka 3.
+
+Penjelasan: event keyPressed dipicu saat tombol keyboard ditekan, yaitu sebelum karakter masuk ke dalam text field. Akibatnya, getText() di dalam method konversi() masih membaca teks lama. Sebaliknya, keyReleased dipicu saat tombol dilepas, ketika karakter sudah masuk ke text field, sehingga teks yang dibaca sudah yang terbaru.
+
+Eksperimen 3: Menghapus blok try dan catch
+
+Blok try dan catch pada method konversi() dihapus, lalu pada isian diketik huruf (misalnya “abc”). Di jendela Output muncul pesan error berupa stack trace berwarna merah, yaitu java.lang.NumberFormatException: For input string: “a”. Aplikasi tidak tertutup, tetapi label hasil tidak diperbarui.
+
+Penjelasan: method Double.parseDouble() melempar NumberFormatException ketika teks yang dimasukkan bukan angka. Tanpa try dan catch, pengecualian tersebut tidak ditangani sehingga hanya tercetak sebagai error di Output. Dengan try dan catch, pengguna mendapat pesan yang jelas, yaitu “Masukkan angka yang valid”. Hal ini menunjukkan pentingnya validasi input.

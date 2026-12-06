@@ -1,0 +1,15 @@
+Eksperimen 1: Laragon di-Stop, lalu jalankan UjiKoneksi
+
+Muncul pesan Koneksi gagal: Communications link failure. Server MySQL tidak aktif sehingga driver tidak dapat terhubung. Ini adalah SQLException yang ditangkap oleh blok catch di UjiKoneksi, jadi program berakhir dengan pesan, bukan crash.
+
+Eksperimen 2: config.properties diganti nama menjadi config.txt
+
+Terjadi IllegalStateException dengan pesan "File config.properties tidak ditemukan". Exception dilempar dari method KoneksiDatabase.bacaKonfigurasi() (dipanggil lewat KoneksiDatabase.buka() dari UjiKoneksi.main). Karena UjiKoneksi hanya menangkap SQLException, exception ini tidak tertangkap dan program berhenti dengan stack trace.
+
+Eksperimen 3: kode PBO-101 diubah menjadi PBO-001
+
+INSERT ditolak dengan pesan Duplicate entry 'PBO-001' for key 'buku.kode'. Kode PBO-001 sudah dipakai buku Core Java Fundamentals. Constraint yang bekerja adalah UNIQUE pada kolom kode (kode VARCHAR(10) NOT NULL UNIQUE).
+
+Eksperimen 4: baris ps.setString(1, "%" + kata + "%") dihapus
+
+Program berhenti dengan SQLException: No value specified for parameter 1. Query ... WHERE judul LIKE ? memiliki satu parameter ? yang tidak diisi sehingga tidak dapat dieksekusi. Program berhenti sebelum hapus(id), jadi data uji tertinggal di database dan dibersihkan dengan menjalankan ulang skrip SQL.

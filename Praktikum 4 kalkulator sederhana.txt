@@ -1,0 +1,9 @@
+Alat AI yang dipakai: Claude (Anthropic)
+ 
+Keperluan penggunaan:
+1. Memahami alur langkah praktikum dari modul.
+2. Membantu menemukan penyebab error kompilasi (perbedaan huruf besar/kecil
+   nama variabel, kurung kurawal, dan class yang belum dibuat).
+3. Menjelaskan konsep event handling, lambda, dan method reference.
+4. Membantu menyusun draf jawaban eksperimen, tabel pengamatan, dan README.
+5. Membantu menyelesaikan masalah Git (commit dan push).

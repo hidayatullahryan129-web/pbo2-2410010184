@@ -4,6 +4,23 @@
  */
 package id.ac.uniska.pbo2.p08.utss.b;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+
 /**
  *
  * @author User
@@ -11,28 +28,277 @@ package id.ac.uniska.pbo2.p08.utss.b;
 public class DaftarBelanja extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DaftarBelanja.class.getName());
+    private JTextField BarangField;
+    private JComboBox<String> kategoriCombo;
+    private JTextField HargaField;
+    private JSpinner JumlahSpinner;
 
+    private JTable barangTable;
+    private JLabel subtotalLabel;
+    private JLabel diskonLabel;
+    private JLabel totalLabel;
+
+    private BarangTableModel model;
+
+    public DaftarBelanja() {
+
+        setTitle("Aplikasi Daftar Belanja");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(850, 550);
+        setLocationRelativeTo(null);
+
+        model = new BarangTableModel();
+
+        JPanel utama = new JPanel(new BorderLayout(10, 10));
+        utama.setBorder(new EmptyBorder(15, 15, 15, 15));
+
+        // JUDUL
+        JLabel judul = new JLabel(
+                "APLIKASI DAFTAR BELANJA",
+                SwingConstants.CENTER
+        );
+
+        judul.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
+
+        utama.add(judul, BorderLayout.NORTH);
+
+        // FORM INPUT
+        JPanel form = new JPanel(new GridLayout(4, 2, 10, 10));
+
+        JTextField namaField = new JTextField();
+        JTextField HargaField = new JTextField();
+
+        JSpinner jumlahSpinner = new JSpinner(
+                new SpinnerNumberModel(1, 1, 1000, 1)
+        );
+
+        kategoriCombo = new JComboBox<>(new String[]{
+            "Makanan",
+            "Minuman",
+            "Elektronik",
+            "Perlengkapan",
+            "Lainnya"
+        });
+
+        form.add(new JLabel("Nama Barang"));
+        form.add(namaField);
+
+        form.add(new JLabel("Kategori"));
+        form.add(kategoriCombo);
+
+        form.add(new JLabel("Harga"));
+        form.add(HargaField);
+
+        form.add(new JLabel("Jumlah"));
+        form.add(jumlahSpinner);
+
+        // TABEL
+        barangTable = new JTable(model);
+        barangTable.setRowHeight(25);
+
+        JScrollPane scroll = new JScrollPane(barangTable);
+
+        JPanel tengah = new JPanel(new BorderLayout(10, 10));
+        tengah.add(form, BorderLayout.NORTH);
+        tengah.add(scroll, BorderLayout.CENTER);
+
+        // TOMBOL
+        JButton tambahButton = new JButton("Tambah Barang");
+        JButton hapusButton = new JButton("Hapus Barang");
+        JButton kosongButton = new JButton("Kosongkan");
+        JButton hitungButton = new JButton("Hitung Total");
+
+        JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+        tombol.add(tambahButton);
+        tombol.add(hapusButton);
+        tombol.add(kosongButton);
+        tombol.add(hitungButton);
+
+        // PANEL TOTAL
+        JPanel panelTotal = new JPanel(new GridLayout(3, 2, 10, 5));
+
+        subtotalLabel = new JLabel("Rp0");
+        diskonLabel = new JLabel("Rp0");
+        totalLabel = new JLabel("Rp0");
+
+        panelTotal.add(new JLabel("Subtotal"));
+        panelTotal.add(subtotalLabel);
+
+        panelTotal.add(new JLabel("Diskon"));
+        panelTotal.add(diskonLabel);
+
+        panelTotal.add(new JLabel("Total Belanja"));
+        panelTotal.add(totalLabel);
+
+        totalLabel.setFont(
+                new java.awt.Font("Arial", java.awt.Font.BOLD, 18)
+        );
+
+        JPanel bawah = new JPanel(new BorderLayout());
+
+        bawah.add(tombol, BorderLayout.NORTH);
+        bawah.add(panelTotal, BorderLayout.SOUTH);
+
+        tengah.add(bawah, BorderLayout.SOUTH);
+
+        utama.add(tengah, BorderLayout.CENTER);
+
+        add(utama);
+
+        // EVENT TOMBOL TAMBAH
+        tambahButton.addActionListener(e -> tambahBarang());
+
+        // EVENT TOMBOL HAPUS
+        hapusButton.addActionListener(e -> hapusBarang());
+
+        // EVENT KOSONGKAN
+        kosongButton.addActionListener(e -> kosongkan());
+
+        // EVENT HITUNG
+        hitungButton.addActionListener(e -> hitungTotal());
+    }
+
+    private void tambahBarang() {
+
+        try {
+
+            String nama = BarangField.getText().trim();
+            String kategori = (String) kategoriCombo.getSelectedItem();
+
+            if (nama.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Nama barang harus diisi!"
+                );
+                return;
+            }
+
+            String hargaText = HargaField.getText().trim();
+
+            if (!hargaText.matches("[0-9]+")) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Harga harus berupa angka positif!"
+                );
+                return;
+            }
+
+            long harga = Long.parseLong(hargaText);
+            int jumlah = (int) JumlahSpinner.getValue();
+
+            if (harga <= 0) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Harga harus lebih dari nol!"
+                );
+                return;
+            }
+
+            if (harga > Long.MAX_VALUE / jumlah) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Total harga terlalu besar!"
+                );
+                return;
+            }
+            String Barang = null;
+
+            Barang barang = new Barang(
+                    Barang,
+                    kategori,
+                    harga,
+                    jumlah
+            );
+
+            model.tambahBarang(barang);
+
+            hitungTotal();
+            bersihkanInput();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Barang berhasil ditambahkan!"
+            );
+
+        } catch (NumberFormatException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Harga tidak valid!"
+            );
+        }
+    }
+
+    private void hapusBarang() {
+
+        int baris = barangTable.getSelectedRow();
+
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih barang yang ingin dihapus!"
+            );
+            return;
+        }
+
+        model.hapusBarang(
+                barangTable.convertRowIndexToModel(baris)
+        );
+
+        hitungTotal();
+    }
+
+    private void kosongkan() {
+
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin menghapus semua barang?",
+                "Konfirmasi",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            model.hapusSemua();
+            bersihkanInput();
+            hitungTotal();
+        }
+    }
+
+    private void bersihkanInput() {
+
+        BarangField.setText("");
+        KategoriCombo.setSelectedIndex(0);
+        JumlahSpinner.setValue(1);
+        kategoriCombo.setSelectedIndex(0);
+
+        BarangField.requestFocus();
+    }
+
+    private void hitungTotal() {
+
+        long subtotal = model.hitungSubtotal();
+        long diskon = model.hitungDiskon();
+        long total = model.hitungTotal();
+
+        subtotalLabel.setText(
+                BarangTableModel.formatRupiah(subtotal)
+        );
+
+        diskonLabel.setText(
+                BarangTableModel.formatRupiah(diskon)
+        );
+
+        totalLabel.setText(
+                BarangTableModel.formatRupiah(total)
+        );
+    }
     /**
      * Creates new form DaftarBelanja
      */
     public DaftarBelanja() {
         initComponents();
-        Object awal = null;
-        if (awal != null) { 
-            BarangField.setText(awal.barang()); 
-            KategoriCombo.setText(awal.kategori()); 
-            HargaField.setText(awal.harga()); 
-            JumlahSpinner.setSelectedItem(awal.jumlah()); 
-        }
         
-        KategoriCombo.putClientProperty("JTextField.placeholderText", "Boleh dikosongkan"); 
-        BarangLabel.putClientProperty("FlatLaf.styleClass", "small"); 
-        BarangLabel.setForeground(FlatLaf.isLafDark() 
-            ? new Color(0xFF8A80) : new Color(0xC62828)); 
-        getRootPane().setDefaultButton(simpanButton); 
-  
-        pack(); 
-        setLocationRelativeTo(pemilik); 
     }
 
     /**

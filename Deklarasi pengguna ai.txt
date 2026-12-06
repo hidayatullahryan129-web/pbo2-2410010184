@@ -1,0 +1,3 @@
+### Deklarasi Penggunaan AI
+
+Saya menggunakan ChatGPT untuk membantu memahami materi Layout Manager, mencari solusi ketika mengalami kesulitan saat membuat program di NetBeans, serta mempelajari cara memasukkan tugas ke GitHub. Dari bantuan tersebut, saya bisa lebih memahami langkah-langkah pengerjaan tugas. Saya tetap memeriksa dan mencoba kembali program yang dibuat agar sesuai dengan tugas yang diberikan dosen.

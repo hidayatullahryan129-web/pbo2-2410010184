@@ -15,3 +15,7 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+/Daftar Belanja/nbproject/private/
+/p08-Uts-b/nbproject/private/
+/p08-Uts-b/build/
+/p08-Uts-b/dist/

@@ -1,13 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
- */
 package id.ac.uniska.pbo2.p08.utss.b;
 
-/**
- *
- * @author User
- */
-public enum kategori {
-    
+public class Kategori {
+
+    private String namaKategori;
+
+    public Kategori(String namaKategori) {
+        this.namaKategori = namaKategori;
+    }
+
+    public String getNamaKategori() {
+        return namaKategori;
+    }
+
+    @Override
+    public String toString() {
+        return namaKategori;
+    }
 }

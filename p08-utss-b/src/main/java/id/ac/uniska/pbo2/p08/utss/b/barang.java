@@ -1,13 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package id.ac.uniska.pbo2.p08.utss.b;
 
-/**
- *
- * @author User
- */
-public class barang {
-    
+public class Barang {
+
+    private String nama;
+    private String kategori;
+    private long harga;
+    private int jumlah;
+
+    public Barang(String nama, String kategori, long harga, int jumlah) {
+        this.nama = nama;
+        this.kategori = kategori;
+        this.harga = harga;
+        this.jumlah = jumlah;
+    }
+
+    public String getNama() {
+        return nama;
+    }
+
+    public String getKategori() {
+        return kategori;
+    }
+
+    public long getHarga() {
+        return harga;
+    }
+
+    public int getJumlah() {
+        return jumlah;
+    }
+
+    public long getSubtotal() {
+        return harga * jumlah;
+    }
 }

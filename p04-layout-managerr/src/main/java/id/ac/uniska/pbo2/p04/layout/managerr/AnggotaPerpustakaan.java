@@ -5,6 +5,7 @@
 package id.ac.uniska.pbo2.p04.layout.managerr;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -53,7 +54,7 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         NoHpLabel = new javax.swing.JLabel();
         PersetujuanLabel = new javax.swing.JLabel();
         DataAnggotaLabel = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        setujuCheck = new javax.swing.JCheckBox();
         NamaField = new javax.swing.JTextField();
         NpmField = new javax.swing.JTextField();
         EmailField = new javax.swing.JTextField();
@@ -70,8 +71,13 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         BatalButton = new javax.swing.JButton();
         DaftarButton = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Form Anggota Perpustakaan");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                FormWindowClosing(evt);
+            }
+        });
 
         HeaderPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 8, 16));
         HeaderPanel.setLayout(new javax.swing.BoxLayout(HeaderPanel, javax.swing.BoxLayout.Y_AXIS));
@@ -170,13 +176,14 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 12);
         DataPanel.add(DataAnggotaLabel, gridBagConstraints);
 
-        jCheckBox1.setText("Setuju Dengan Tata Tertib Perpustakaan ");
+        setujuCheck.setText("Setuju Dengan Tata Tertib Perpustakaan ");
+        setujuCheck.addItemListener(this::setujuCheck);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 10;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 12);
-        DataPanel.add(jCheckBox1, gridBagConstraints);
+        DataPanel.add(setujuCheck, gridBagConstraints);
 
         NamaField.setName(""); // NOI18N
         NamaField.addActionListener(this::NamaFieldActionPerformed);
@@ -188,6 +195,13 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         DataPanel.add(NamaField, gridBagConstraints);
+
+        NpmField.addActionListener(this::NpmFieldActionPerformed);
+        NpmField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                NpmFieldKeyReleased(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -272,8 +286,12 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         getContentPane().add(IsiPanel, java.awt.BorderLayout.CENTER);
 
         BatalButton.setText("Batal");
+        BatalButton.addActionListener(this::jButtonBatalActionPerformed);
 
         DaftarButton.setText("Daftar");
+        DaftarButton.setEnabled(false);
+        DaftarButton.addItemListener(this::setujuCheck);
+        DaftarButton.addActionListener(this::daftarButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -313,6 +331,82 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_NamaFieldActionPerformed
 
+    private void daftarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_daftarButtonActionPerformed
+        
+        String jenisAnggota = "";
+
+        if (MahasiswaRadioButton.isSelected()) {
+            jenisAnggota = "Mahasiswa";
+        } else if (DosenRadioButton.isSelected()) {
+        jenisAnggota = "Dosen";
+        } else if (UmumRadioButton.isSelected()) {
+        jenisAnggota = "Umum";
+        
+}
+        String ringkasan = "DATA ANGGOTA PERPUSTAKAAN"
+        + "\n\nNama: " + NamaField.getText()
+        + "\nNpm: " + NpmField.getText()
+        + "\nProgram Studi: " + ProgramStudiComboBox.getSelectedItem()
+        + "\nJenis Anggota: " + jenisAnggota
+        + "\nEmail: " + EmailField.getText()
+        + "\nNomor Hp: " + NoHpField.getText()
+        + "\nAlamat: " + AlamatArea.getText();
+
+        JOptionPane.showMessageDialog(
+        this,
+        ringkasan,
+        "Ringkasan Pendaftaran",
+        JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_daftarButtonActionPerformed
+
+    private void jButtonBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonBatalActionPerformed
+        NamaField.setText("");
+        NpmField.setText("");
+        ProgramStudiComboBox.setSelectedIndex(0);
+        EmailField.setText("");
+        NoHpField.setText("");
+        AlamatArea.setText("");
+
+    // Mengosongkan pilihan jenis anggota
+        MahasiswaRadioButton.setSelected(false);
+        DosenRadioButton.setSelected(false);
+        UmumRadioButton.setSelected(false);
+
+    // Fokus kembali ke kolom NPM
+        NpmField.requestFocusInWindow();   // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonBatalActionPerformed
+
+    private void setujuCheck(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_setujuCheck
+       DaftarButton.setEnabled(setujuCheck.isSelected());
+        
+    // TODO add your handling code here:
+    }//GEN-LAST:event_setujuCheck
+
+    private void NpmFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NpmFieldKeyReleased
+        String Npm = NpmField.getText();
+        int jumlahDigit = Npm.length();
+
+        NpmLabel.setText(jumlahDigit + " dari 10 digit");
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NpmFieldKeyReleased
+
+    private void FormWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_FormWindowClosing
+        int jawab = JOptionPane.showConfirmDialog(this,
+        "Keluar dari aplikasi?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        if (jawab == JOptionPane.YES_OPTION) {
+        dispose();
+}
+
+    if (jawab == JOptionPane.YES_OPTION) {
+        dispose();
+    }        // TODO add your handling code here:
+    }//GEN-LAST:event_FormWindowClosing
+
+    private void NpmFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NpmFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NpmFieldActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -348,9 +442,9 @@ public class AnggotaPerpustakaan extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> ProgramStudiComboBox;
     private javax.swing.JLabel ProgramStudiLabel;
     private javax.swing.JRadioButton UmumRadioButton;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JCheckBox setujuCheck;
     // End of variables declaration//GEN-END:variables
 }
