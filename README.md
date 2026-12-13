@@ -197,6 +197,42 @@ tangkapan layar dialog ringkasan dan dialog konfirmasi keluar.
 <img width="476" height="150" alt="image" src="https://github.com/user-attachments/assets/555d0ed5-4fee-4af1-a24d-c3def9812fda" />
 
 
+*ekperimen petrtemuan 10*
+Eksperimen 1: BukuDaoMemori.denganContoh() diganti new BukuDaoMemori()
+Yang tampil: Jendela terbuka dengan tabel kosong dan status "Menampilkan 0 buku", karena DAO tidak berisi data contoh. Tombol Ubah dan Hapus nonaktif.
+Kelas yang diubah: Hanya AplikasiBuku. PanelBuku, BukuController, dan BukuDao tidak perlu diubah. Controller hanya mengenal interface BukuDao, sehingga tidak peduli DAO-nya berisi data atau kosong.
+
+Eksperimen 2: Menambah buku berkode PBO-001
+Yang terjadi: Setelah Simpan, muncul pesan kesalahan "Kode PBO-001 sudah dipakai buku lain." Setelah pesan ditutup, dialog Tambah Buku terbuka lagi dengan isian sebelumnya (kode, judul, penulis, tahun, dan stok masih terisi), sehingga pengguna tidak perlu mengetik ulang.
+Alasan: Di BukuController.tambah(), perulangan while (true) mengirim hasil isian sebelumnya sebagai parameter awal ke view.tampilkanDialog(...). Perulangan berhenti jika kode belum dipakai (dao.cariKode(...) == null) atau pengguna membatalkan (hasil null)
+
+Eksperimen 3: Memindahkan dao.hapus ke dalam PanelBuku
+Yang harus diimpor: PanelBuku harus mengimpor id.ac.uniska.pbo2.p10.mvc.siperpus.dao.BukuDao dan memiliki objek DAO (misalnya dari konstruktor atau atribut).
+Mengapa melanggar MVC:
+
+Aturan praktisnya: view tidak memanggil DAO secara langsung. Tugas view hanya menyusun komponen dan menampilkan data.
+View jadi terikat pada cara data disimpan. Jika penyimpanan diganti (misalnya ke MySQL), tampilan ikut terdampak.
+Logika data tersebar di dua tempat (view dan controller), sehingga sulit dibaca, diuji, dan dikerjakan bersama.
+Controller dilewati, padahal controller yang seharusnya menghubungkan view dengan DAO.
+
+Eksperimen 4: Menambah List<Buku> stokHabis(); pada BukuDao
+Kelas yang langsung gagal dikompilasi: BukuDaoMemori, dengan pesan kira-kira "BukuDaoMemori is not abstract and does not override abstract method stokHabis() in BukuDao".
+
+Alasan: BukuDaoMemori mengimplementasikan (implements) BukuDao, sehingga wajib mengimplementasikan semua method di interface. Kelas lain seperti BukuController, PanelBuku, dan AplikasiBuku tetap bisa dikompilasi karena hanya memakai method yang sudah ada. Ini menunjukkan interface adalah kontrak, dan setiap kelas yang merealisasikannya harus memenuhinya.
+Setelah mengamati, hapus method itu dari interface (atau implementasikan di BukuDaoMemori).
+
+Eksperimen 5: Menambah tombol Cetak di tombolPanel tanpa event
+
+Kelas yang diubah: BukuController, dengan memasang addActionListener pada tombol Cetak, seperti pada tombol Tambah, Ubah, dan Hapus. Agar controller bisa mengaksesnya, PanelBuku hanya perlu ditambah satu getter (getCetakButton()), tanpa logika apa pun.
+Mengapa bukan PanelBuku: View hanya bertugas menyusun komponen dan menampilkan data. Menanggapi aksi pengguna, memanggil model, lalu memperbarui view adalah tanggung jawab controller. Jika logika cetak ditulis di PanelBuku, view menjadi tercampur dengan logika aplikasi.
+
+Deklarasi Penggunaan AI
+
+Alat yang digunakan: Claude (Anthropic).
+
+Keperluan: Saya menggunakan Claude untuk memahami tahap-tahap pengerjaan Praktikum Pertemuan 10, yaitu urutan pembuatan PanelBuku, BukuController, JendelaBuku, dan AplikasiBuku di NetBeans, serta untuk membantu memahami penyebab error yang muncul selama pengerjaan. Kode dan hasil akhir saya jalankan, uji, dan periksa sendiri.
+
+
 
 
 
