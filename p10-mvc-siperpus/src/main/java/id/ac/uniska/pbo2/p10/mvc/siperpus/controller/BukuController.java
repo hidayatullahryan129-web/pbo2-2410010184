@@ -1,10 +1,14 @@
 package id.ac.uniska.pbo2.p10.mvc.siperpus.controller;
 
+import id.ac.uniska.pbo2.p10.mvc.siperpus.dao.BukuDao;
+import id.ac.uniska.pbo2.p10.mvc.siperpus.model.Buku;
 import id.ac.uniska.pbo2.p10.mvc.siperpus.view.PanelBuku;
-import id.ac.uniska.pbo2.siperpus.dao.BukuDao;
-import id.ac.uniska.pbo2.siperpus.model.Buku;
 import java.util.List;
 
+/**
+ * Menghubungkan PanelBuku (view) dengan BukuDao (model).
+ * View tidak tahu cara data disimpan, dan DAO tidak tahu data ditampilkan di mana.
+ */
 public class BukuController {
 
     private final BukuDao dao;
@@ -13,16 +17,15 @@ public class BukuController {
     public BukuController(BukuDao dao, PanelBuku view) {
         this.dao = dao;
         this.view = view;
-
-        view.getTambahButton().addActionListener(e -> tambah());
+        view.gettambahButton().addActionListener(e -> tambah());
         view.getUbahButton().addActionListener(e -> ubah());
         view.getHapusButton().addActionListener(e -> hapus());
         view.getCariButton().addActionListener(e -> muatData());
         view.getCariField().addActionListener(e -> muatData());
-
         muatData();
     }
 
+    /** Mengambil data dari DAO lalu meminta view menampilkannya. */
     public void muatData() {
         String kata = view.getKataKunci();
         List<Buku> data = kata.isEmpty() ? dao.semua() : dao.cari(kata);
@@ -34,11 +37,12 @@ public class BukuController {
         while (true) {
             isian = view.tampilkanDialog("Tambah Buku", isian);
             if (isian == null) {
-                return;
+                return; // dibatalkan pengguna
             }
             if (dao.cariKode(isian.kode()) == null) {
                 break;
             }
+            // Dialog dibuka lagi dengan isian sebelumnya agar pengguna tidak mengetik ulang
             view.tampilkanKesalahan("Kode " + isian.kode() + " sudah dipakai buku lain.");
         }
         dao.tambah(isian);

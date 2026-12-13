@@ -1,9 +1,14 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package id.ac.uniska.pbo2.p10.mvc.siperpus.view;
 
-import id.ac.uniska.pbo2.siperpus.model.Buku;
+import id.ac.uniska.pbo2.p10.mvc.siperpus.model.Buku;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
+/** Menampilkan daftar Buku di JTable. Seluruh data diganti setiap kali dimuat ulang. */
 public class BukuTableModel extends AbstractTableModel {
 
     private static final String[] KOLOM = {"Kode", "Judul", "Penulis", "Tahun", "Stok"};
@@ -18,20 +23,9 @@ public class BukuTableModel extends AbstractTableModel {
         return data.get(baris);
     }
 
-    @Override
-    public int getRowCount() {
-        return data.size();
-    }
-
-    @Override
-    public int getColumnCount() {
-        return KOLOM.length;
-    }
-
-    @Override
-    public String getColumnName(int kolom) {
-        return KOLOM[kolom];
-    }
+    @Override public int getRowCount() { return data.size(); }
+    @Override public int getColumnCount() { return KOLOM.length; }
+    @Override public String getColumnName(int kolom) { return KOLOM[kolom]; }
 
     @Override
     public Class<?> getColumnClass(int kolom) {
