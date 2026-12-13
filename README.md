@@ -197,7 +197,7 @@ tangkapan layar dialog ringkasan dan dialog konfirmasi keluar.
 <img width="476" height="150" alt="image" src="https://github.com/user-attachments/assets/555d0ed5-4fee-4af1-a24d-c3def9812fda" />
 
 
-*ekperimen petrtemuan 10*
+*EKSPERIMEN PERTEMUAN 10*
 Eksperimen 1: BukuDaoMemori.denganContoh() diganti new BukuDaoMemori()
 Yang tampil: Jendela terbuka dengan tabel kosong dan status "Menampilkan 0 buku", karena DAO tidak berisi data contoh. Tombol Ubah dan Hapus nonaktif.
 Kelas yang diubah: Hanya AplikasiBuku. PanelBuku, BukuController, dan BukuDao tidak perlu diubah. Controller hanya mengenal interface BukuDao, sehingga tidak peduli DAO-nya berisi data atau kosong.
