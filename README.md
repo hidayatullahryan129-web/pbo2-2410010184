@@ -257,6 +257,50 @@ Deklarasi Ai
 Alat yang digunakan: Claude (Anthropic). Keperluan: memahami tahap-tahap pengerjaan Praktikum Pertemuan 10 dan 12, menyesuaikan kode modul dengan nama paket proyek saya, serta menelusuri error (konfigurasi pom.xml, struktur paket, dan push Git). Seluruh kode saya jalankan, uji, dan periksa sendiri di NetBeans dan MySQL.
 
 
+*P13  Exception Handling dan Unit Test*
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7d3e834e-7e15-4914-b302-92e45acd47b1" />
+## Catatan Eksperimen Praktikum 6
+
+### Eksperimen 1: DENDA_PER_HARI diubah menjadi 2000
+- **Test yang gagal:** (tulis nama test sesuai hasilmu)
+- **Pesan:** (salin dari panel Output)
+- **Artinya:** Test memeriksa denda dengan angka yang sudah ditetapkan (Rp1.000 per hari).
+  Saat tarif berubah, hasil perhitungan tidak lagi sama dengan nilai yang diharapkan,
+  sehingga test menandai perubahan aturan bisnis yang tidak disengaja.
+
+### Eksperimen 2: Math.max(0, hariTerlambat) dihapus
+- **Test yang gagal:** (tulis nama test sesuai hasilmu)
+- **Pesan:** (salin dari panel Output)
+- **Artinya:** Math.max menjaga agar denda tidak negatif. Tanpa itu, buku yang kembali
+  sebelum jatuh tempo menghasilkan denda minus (kembali 2 hari lebih awal = -Rp2.000).
+  Test baris "-2, 0" melindungi kasus batas ini.
+
+### Eksperimen 3: Pemeriksaan sudahKembali() dijadikan komentar
+- **Test yang gagal:** (tulis nama test sesuai hasilmu)
+- **Pesan:** (salin dari panel Output)
+- **Artinya:** Tanpa pemeriksaan ini, buku yang sudah dikembalikan dapat dikembalikan lagi
+  dan stok bertambah dua kali. Test memastikan service menolak pengembalian ganda
+  dengan AturanPeminjamanException.
+
+### Eksperimen 4: @BeforeEach dihapus
+- **Test yang gagal:** (tulis nama test sesuai hasilmu)
+- **Pesan:** (salin dari panel Output)
+- **Artinya:** @BeforeEach menyiapkan service, DAO, buku, dan anggota sebelum setiap test.
+  Tanpa itu, field bernilai null sehingga muncul NullPointerException. Test hitungDenda
+  tetap lulus karena method-nya static dan tidak memakai field tersebut.
+
+  ## Deklarasi Penggunaan AI
+
+**Alat yang dipakai:** Claude (Anthropic).
+
+**Keperluan:**
+- Memandu pengerjaan modul P13 secara bertahap (Praktikum 1 sampai 7 dan Latihan Mandiri). 
+- Membantu menelusuri error selama pengerjaan, misalnya file test yang tersimpan di Source Packages, method yang tertempel di file yang salah.
+
+
+
+
 
 
 
