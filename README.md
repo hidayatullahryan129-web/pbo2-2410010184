@@ -233,6 +233,30 @@ Alat yang digunakan: Claude (Anthropic).
 Keperluan: Saya menggunakan Claude untuk memahami tahap-tahap pengerjaan Praktikum Pertemuan 10, yaitu urutan pembuatan PanelBuku, BukuController, JendelaBuku, dan AplikasiBuku di NetBeans, serta untuk membantu memahami penyebab error yang muncul selama pengerjaan. Kode dan hasil akhir saya jalankan, uji, dan periksa sendiri.
 
 
+*P12*
+EKPERIMEN 
+Eksperimen 1: Menambah satu buku, menutup aplikasi, lalu menjalankannya lagi
+
+Setelah saya menambahkan buku baru, menutup aplikasi, lalu menjalankannya kembali, buku tersebut masih tampil di tabel. Hal ini terjadi karena data disimpan di tabel buku pada database MySQL melalui BukuDaoJdbc, sehingga tidak hilang ketika aplikasi ditutup. Pada Pertemuan 10, aplikasi memakai BukuDaoMemori yang menyimpan data di List dalam memori, sehingga buku yang ditambahkan hilang saat aplikasi ditutup dan tabel kembali berisi data contoh.
+
+Eksperimen 2: Menghapus buku PBO-001
+Versi jika penghapusan ditolak: Penghapusan buku PBO-001 ditolak dan muncul pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman." Penyebabnya adalah foreign key pada tabel peminjaman yang masih merujuk ke buku tersebut, sehingga MySQL melempar SQLIntegrityConstraintViolationException. Pesan tersebut berasal dari method hapus() di BukuDaoJdbc, yang menangkap exception itu lalu membungkusnya menjadi DataAksesException. Exception ini ditangkap oleh method jalankan() di BukuController dan ditampilkan kepada pengguna melalui view.tampilkanKesalahan().
+
+Versi jika penghapusan berhasil: Buku PBO-001 berhasil dihapus karena belum memiliki riwayat peminjaman di tabel peminjaman, sehingga tidak ada foreign key yang menolak. Jika buku memiliki riwayat peminjaman, MySQL akan melempar SQLIntegrityConstraintViolationException yang oleh BukuDaoJdbc.hapus() dibungkus menjadi DataAksesException dengan pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman", lalu ditampilkan oleh BukuController melalui jalankan(). Setelah percobaan, saya menambahkan kembali buku PBO-001.
+
+Eksperimen 3: Menghentikan MySQL di Laragon lalu menekan tombol Cari
+Muncul kotak pesan "Tidak Dapat Diproses" yang berisi "Data buku gagal dibaca." beserta detail penyebab berupa Communications link failure. Aplikasi tidak berhenti. Alurnya: Database.buka() gagal membuka koneksi dan melempar SQLException, lalu BukuDaoJdbc.query() membungkusnya menjadi DataAksesException. Exception tersebut ditangkap di BukuController.jalankan() dan diubah menjadi pesan yang dapat dipahami pengguna. Setelah itu MySQL saya jalankan kembali.
+
+Eksperimen 4: Mengubah data lewat HeidiSQL lalu menekan Cari
+Setelah saya menjalankan UPDATE judul buku GIT-001 menjadi "Pro Git Edisi 2" di HeidiSQL dan menekan Cari di aplikasi, tabel langsung menampilkan judul yang baru. Hal ini terjadi karena setiap penekanan Cari memanggil muatData(), yang meminta DAO menjalankan SELECT baru ke database. Aplikasi tidak menyimpan salinan data sendiri, sehingga selalu menampilkan kondisi terbaru di MySQL. Judul kemudian saya kembalikan seperti semula.
+
+Eksperimen 5: Mengganti kembali new BukuDaoJdbc() menjadi BukuDaoMemori.denganContoh()
+Aplikasi tetap berjalan walaupun MySQL dimatikan dan menampilkan 5 buku contoh. Hal ini karena BukuDaoMemori menyimpan data di memori dan tidak memakai database. Ini menunjukkan bahwa BukuController dan PanelBuku hanya bergantung pada interface BukuDao, bukan pada cara penyimpanannya, sehingga penyimpanan dapat diganti dengan mengubah satu baris di AplikasiBuku. Setelah percobaan, kode saya kembalikan menjadi new BukuDaoJdbc().
+
+Deklarasi Ai
+Alat yang digunakan: Claude (Anthropic). Keperluan: memahami tahap-tahap pengerjaan Praktikum Pertemuan 10 dan 12, menyesuaikan kode modul dengan nama paket proyek saya, serta menelusuri error (konfigurasi pom.xml, struktur paket, dan push Git). Seluruh kode saya jalankan, uji, dan periksa sendiri di NetBeans dan MySQL.
+
+
 
 
 
