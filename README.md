@@ -299,6 +299,24 @@ Alat yang digunakan: Claude (Anthropic). Keperluan: memahami tahap-tahap pengerj
 - Membantu menelusuri error selama pengerjaan, misalnya file test yang tersimpan di Source Packages, method yang tertempel di file yang salah.
 
 
+# P14 - Transaksi, Laporan, dan Uji Kegunaan (SiPerpus)
+Ekperimen
+1. Pada halaman Laporan, isi 01/09/2026 sampai 30/09/2026 dan pilih status Terlambat. Mengapa hasilnya dapat berbeda jika dicoba pada hari lain?
+Karena status Terlambat ditentukan secara dinamis dengan membandingkan kolom jatuh_tempo terhadap tanggal acuan (acuan / LocalDate.now(), yaitu tanggal sistem saat aplikasi dijalankan) untuk peminjaman yang tanggal_kembali-nya masih NULL. Jika dicoba pada hari lain (misalnya sebelum atau sesudah tanggal jatuh tempo), daftar transaksi yang memenuhi syarat p.tanggal_kembali IS NULL AND p.jatuh_tempo < ? akan ikut berubah sesuai tanggal hari tersebut.
+
+2. Klik Ekspor CSV, lalu buka file di Excel. Apakah kolom Denda dapat dijumlahkan dengan rumus SUM?
+Ya, dapat dijumlahkan. Pada file CSV, nilai kolom Denda diekspor sebagai angka murni (misalnya 0, 3000) tanpa teks mata uang "Rp" ataupun pemisah titik ribuan seperti yang ditampilkan di tabel Swing (RupiahRenderer). Karena itu, Excel langsung membacanya sebagai tipe data numerik sehingga rumus =SUM(...) bekerja normal tanpa error.
+
+3. Klik Cetak dan pilih Microsoft Print to PDF. Periksa judul dan nomor halaman pada file PDF.
+Pada file PDF hasil cetak, judul laporan muncul di bagian atas (header) dan nomor halaman muncul di bagian bawah (footer) sesuai parameter header (MessageFormat) dan footer (MessageFormat dengan placeholder {0} untuk nomor halaman) yang diteruskan ke method JTable.print(...).
+
+
+## Deklarasi Penggunaan AI
+Pada pengerjaan tugas ini, saya menggunakan **Gemini** sebagai asisten belajar untuk:
+- Membantu men-debug error `IllegalArgumentException` (`Cannot set a null TableModel`) pada `PanelPeminjaman.java`.
+- Menyesuaikan query JDBC pada `LaporanDaoJdbc.java` agar cocok dengan skema database `pbo2_perpustakaan.sql` (`anggota_id`, `buku_id`, dan `tanggal_kembali IS NULL`).
+- Merapikan tata letak `JendelaUtama.java` menggunakan `BorderLayout` dan integrasi tab di `AplikasiSiPerpus.java`.
+
 
 
 
